@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Temperature Converter — Java + HTML/CSS/JS</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body data-tone="mild">
+  <div class="bg-glow" aria-hidden="true"></div>
+
+  <main class="shell">
+    <header class="top-header">
+      <span class="tech-pill">Java + HTML + CSS + JS</span>
+      <h1>Temperature Converter</h1>
+      <p>Convert smoothly between <strong>Celsius</strong>, <strong>Fahrenheit</strong>, and <strong>Kelvin</strong>.</p>
+    </header>
+
+    <section class="card" aria-label="Temperature Converter">
+      <div class="card-top">
+        <span class="card-title">Enter Temperature</span>
+        <span id="condition-badge" class="condition-badge">Comfortable / Room Temp</span>
+      </div>
+
+      <form id="converter-form" novalidate>
+        <div class="input-box">
+          <input
+            id="temp-input"
+            type="number"
+            step="any"
+            value="25"
+            placeholder="25"
+            aria-label="Temperature value"
+            required
+          />
+          <span id="active-unit-symbol" class="input-symbol">°C</span>
+        </div>
+
+        <div class="unit-pills" role="radiogroup" aria-label="Original unit of measurement">
+          <label class="pill">
+            <input type="radio" name="unit" value="C" checked />
+            <span><strong>°C</strong> Celsius</span>
+          </label>
+          <label class="pill">
+            <input type="radio" name="unit" value="F" />
+            <span><strong>°F</strong> Fahrenheit</span>
+          </label>
+          <label class="pill">
+            <input type="radio" name="unit" value="K" />
+            <span><strong>K</strong> Kelvin</span>
+          </label>
+        </div>
+
+        <div class="quick-row">
+          <button type="button" class="quick-btn" data-val="25" data-unit="C">25 °C</button>
+          <button type="button" class="quick-btn" data-val="0" data-unit="C">0 °C</button>
+          <button type="button" class="quick-btn" data-val="100" data-unit="C">100 °C</button>
+          <button type="button" class="quick-btn" data-val="98.6" data-unit="F">98.6 °F</button>
+          <button type="button" class="quick-btn" data-val="0" data-unit="K">0 K</button>
+        </div>
+
+        <p id="error-msg" class="error-msg" role="alert" hidden></p>
+
+        <button id="convert-btn" type="submit" class="convert-btn">Convert Temperature</button>
+      </form>
+
+      <div class="divider"></div>
+
+      <section class="outputs" aria-live="polite">
+        <div class="outputs-head">
+          <span>Converted Values</span>
+          <span id="from-label" class="from-label">From 25 °C</span>
+        </div>
+
+        <div id="result-grid" class="result-grid"></div>
+
+        <div class="scale-bar-wrap" aria-label="Temperature scale indicator">
+          <div class="scale-bar">
+            <div id="scale-dot" class="scale-dot" style="left: 63%;"></div>
+          </div>
+          <div class="scale-ticks">
+            <span>0 K</span>
+            <span>0 °C</span>
+            <span>100 °C</span>
+          </div>
+        </div>
+      </section>
+
+      <section id="history-section" class="history-section" hidden>
+        <div class="history-head">
+          <span>Recent Conversions</span>
+          <button id="clear-btn" type="button" class="clear-btn">Clear</button>
+        </div>
+        <div id="history-chips" class="history-chips"></div>
+      </section>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
